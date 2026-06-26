@@ -1,0 +1,6 @@
+{
+  "graph": "toy_graph.json",
+  "queries": ["static_query.json", "point_td_query.json", "interval_td_query.json", "pareto_query.json"],
+  "outputDir": "../out/experiment",
+  "abortOnFailure": false
+}

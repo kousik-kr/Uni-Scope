@@ -1,0 +1,15 @@
+{
+  "queryId": "ny-smoke-1-to-2",
+  "source": 1,
+  "target": 2,
+  "departure": {"type": "POINT", "time": 420},
+  "constraints": [
+    {"metric": "travel_time", "expression": "ABSOLUTE", "value": 10000}
+  ],
+  "objectives": [
+    {"metric": "score", "direction": "MAX", "weight": 1.0, "min": 0, "max": 15}
+  ],
+  "preference": {"type": "WEIGHTED_SUM"},
+  "outputMode": {"type": "BEST"},
+  "searchParameters": {"engine": "BASELINE", "seed": 42}
+}

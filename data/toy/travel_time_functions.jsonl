@@ -1,0 +1,7 @@
+{"arc_id":0,"travel_time_breakpoints":[[0,5],[1440,5]]}
+{"arc_id":1,"travel_time_breakpoints":[[0,5],[1440,5]]}
+{"arc_id":2,"travel_time_breakpoints":[[0,4],[10,4],[20,8],[1440,8]]}
+{"arc_id":3,"travel_time_breakpoints":[[0,4],[1440,4]]}
+{"arc_id":4,"travel_time_breakpoints":[[0,4],[1440,4]]}
+{"arc_id":5,"travel_time_breakpoints":[[0,1],[1440,1]]}
+{"arc_id":6,"travel_time_breakpoints":[[0,20],[1440,20]]}

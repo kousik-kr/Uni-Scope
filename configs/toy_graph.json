@@ -1,0 +1,6 @@
+{
+  "nodes": "../data/toy/nodes.csv",
+  "edges": "../data/toy/edges_static.csv",
+  "travelTimeFunctions": "../data/toy/travel_time_functions.jsonl",
+  "scoreFunctions": "../data/toy/score_functions.jsonl"
+}

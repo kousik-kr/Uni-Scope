@@ -1,0 +1,14 @@
+{
+  "queryId": "toy-pareto",
+  "source": 1,
+  "target": 5,
+  "departure": {"type": "POINT", "time": 0},
+  "constraints": [{"metric": "travel_time", "expression": "ABSOLUTE", "value": 25}],
+  "objectives": [
+    {"metric": "score", "direction": "MAX", "weight": 1.0, "min": 0, "max": 20},
+    {"metric": "distance", "direction": "MIN", "weight": 1.0, "min": 0, "max": 25}
+  ],
+  "preference": {"type": "PARETO"},
+  "outputMode": {"type": "EPSILON_PARETO", "epsilon": 0.01},
+  "searchParameters": {"engine": "POINT_TD", "recursionDepth": 1, "maxAnchors": 20, "seed": 42}
+}

@@ -1,0 +1,16 @@
+{
+  "queryId": "toy-static",
+  "source": 1,
+  "target": 5,
+  "departure": {"type": "STATIC", "time": 0},
+  "constraints": [
+    {"metric": "travel_time", "expression": "ABSOLUTE", "value": 15},
+    {"metric": "distance", "expression": "ABSOLUTE", "value": 15}
+  ],
+  "objectives": [
+    {"metric": "score", "direction": "MAX", "weight": 1.0, "min": 0, "max": 20}
+  ],
+  "preference": {"type": "WEIGHTED_SUM"},
+  "outputMode": {"type": "TOP_K", "k": 3},
+  "searchParameters": {"engine": "STATIC", "recursionDepth": 1, "maxAnchors": 20, "seed": 42}
+}

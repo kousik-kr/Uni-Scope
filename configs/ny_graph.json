@@ -1,0 +1,6 @@
+{
+  "nodes": "../data/ny_td/nodes.csv.gz",
+  "edges": "../data/ny_td/edges_static.csv.gz",
+  "travelTimeFunctions": "../data/ny_td/travel_time_functions.jsonl.gz",
+  "scoreFunctions": "../data/ny_td/score_functions.jsonl.gz"
+}
