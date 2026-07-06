@@ -1,12 +1,12 @@
 package org.uscope.engine;
 
+import java.util.Locale;
+
 import org.uscope.core.query.CanonicalQuery;
 import org.uscope.core.query.ExecutionMode;
+import org.uscope.engine.fusion.FusionSearchEngine;
 import org.uscope.engine.interval.IntervalBidirectionalEngine;
 import org.uscope.engine.point.PointTDEdgePivotEngine;
-import org.uscope.engine.fusion.FusionSearchEngine;
-
-import java.util.Locale;
 
 public final class EngineSelector {
     public SearchEngine select(CanonicalQuery query) {

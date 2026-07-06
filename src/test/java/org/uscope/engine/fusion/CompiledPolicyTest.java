@@ -1,5 +1,10 @@
 package org.uscope.engine.fusion;
 
+import java.util.List;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.uscope.core.metric.MetricDirection;
 import org.uscope.core.metric.MetricId;
@@ -7,12 +12,6 @@ import org.uscope.core.metric.ObjectiveVector;
 import org.uscope.core.metric.ResourceVector;
 import org.uscope.core.query.ObjectiveSpec;
 import org.uscope.core.query.QueryPolicy;
-
-import java.util.List;
-import java.util.Set;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CompiledPolicyTest {
     @Test

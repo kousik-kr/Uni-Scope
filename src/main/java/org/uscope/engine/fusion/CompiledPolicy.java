@@ -1,14 +1,14 @@
 package org.uscope.engine.fusion;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import org.uscope.archive.CandidateArchive;
 import org.uscope.archive.CandidatePath;
 import org.uscope.core.metric.MetricDirection;
 import org.uscope.core.query.ObjectiveSpec;
 import org.uscope.core.query.QueryPolicy;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 
 public final class CompiledPolicy {
     private final QueryPolicy policy;
