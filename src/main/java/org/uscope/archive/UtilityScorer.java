@@ -7,6 +7,7 @@ import org.uscope.core.query.ObjectiveSpec;
 import org.uscope.core.query.PreferenceModel;
 
 import java.util.Comparator;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +17,10 @@ public final class UtilityScorer {
     private final PreferenceModel preference;
 
     public UtilityScorer(List<ObjectiveSpec> objectives, PreferenceModel preference) {
-        this.objectives = List.copyOf(objectives);
+        var copy = new ArrayList<>(objectives == null ? List.<ObjectiveSpec>of() : objectives);
+        copy.sort(Comparator.comparingInt(objective ->
+                objective.priority() == null ? Integer.MAX_VALUE : objective.priority()));
+        this.objectives = List.copyOf(copy);
         this.preference = preference;
     }
 

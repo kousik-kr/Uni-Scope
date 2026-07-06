@@ -29,7 +29,9 @@ public final class QueryCompiler {
 
         return new CanonicalQuery(rawQuery.queryId(), rawQuery.source(), rawQuery.target(),
                 rawQuery.departure().start(), rawQuery.departure().end(), primary, constraints,
-                rawQuery.objectives(), rawQuery.preference(), rawQuery.outputMode(), rawQuery.searchParameters());
+                rawQuery.resources(), rawQuery.objectives(), rawQuery.preference(), rawQuery.outputMode(),
+                rawQuery.policy(), rawQuery.searchParameters(), rawQuery.intervalFieldsPresent(),
+                rawQuery.ignoreIntervalFieldsForFusion());
     }
 
     private static MetricId selectPrimaryResource(List<ConstraintSpec> constraints) {

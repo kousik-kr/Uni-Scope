@@ -7,6 +7,7 @@ The repository includes:
 - Static and time-dependent graph loaders for the uploaded `nodes.csv.gz`, `edges_static.csv.gz`, `travel_time_functions.jsonl.gz`, and `score_functions.jsonl.gz` files.
 - Core metric, graph, path, query, function, archive, oracle, engine, runtime, and experiment packages under `org.uscope`.
 - Baseline min-cost search, static recursive anchor search, point time-dependent edge-pivot search, and interval bidirectional orchestration.
+- Fixed-departure FUSION search for generalized TD-CPO queries with policy-driven archives.
 - BEST, TOP_K, weighted-sum, lexicographic, and epsilon-Pareto output support.
 - JSON and CSV result writers, batch experiment runner, regression tests, and runnable examples.
 
@@ -165,6 +166,46 @@ Supported preference/output modes:
 - `LEXICOGRAPHIC`
 - `PARETO` with `EPSILON_PARETO`
 
+### FUSION fixed-departure queries
+
+FUSION is selected explicitly with `searchParameters.engine: "FUSION"` or implicitly when a query is marked for fixed-departure generalized TD-CPO execution. It uses the same canonical query shape as the legacy engines, but it only accepts a fixed departure time in the FUSION path.
+
+Recommended FUSION policy fields:
+
+```json
+{
+  "policy": {
+    "type": "WEIGHTED",
+    "executionMode": "EXACT_SAFE",
+    "labelCap": 0,
+    "epsilonDominance": 0.0,
+    "timeLimitMillis": 0,
+    "topK": 1
+  },
+  "resources": [
+    {"metric": "travel_time", "upperBound": 15},
+    {"metric": "risk", "upperBound": 5}
+  ],
+  "objectives": [
+    {"metric": "score", "direction": "MAX", "weight": 1.0, "priority": 0}
+  ]
+}
+```
+
+Supported FUSION policy types:
+
+- `WEIGHTED`
+- `LEXICOGRAPHIC`
+- `TOP_K`
+- `PARETO`
+
+Execution modes:
+
+- `EXACT_SAFE` disables unsafe truncation and inadmissible pruning.
+- `ADAPTIVE_ANYTIME` may use heuristic ordering and time limits, but still returns only feasible paths.
+
+FUSION differs from the legacy interval/profile engines in two ways: it does not model interval/profile departures on its fixed-departure path, and it prunes labels with arrival-time-aware dominance instead of the older CSP-style static dominance rules.
+
 ## Output schema
 
 JSON output includes:
@@ -210,6 +251,10 @@ A PC-Max style point time-dependent heuristic. It builds a feasible region with 
 
 Interval orchestration that samples the departure interval and runs point TD search for best-so-far candidates. On small graphs it also builds forward/backward interval frontiers, detects intersections, and merges label pairs.
 
+### `FUSION`
+
+Policy-driven fixed-departure generalized TD-CPO search. It uses a label frontier, resource lower bounds, arrival-time-aware dominance, and archive policies for best, top-k, and Pareto output.
+
 ## Validation model
 
 Every final candidate is checked by `PathValidator` for:
@@ -240,3 +285,5 @@ Use fixed `seed` and `threadCount: 1` for deterministic regression runs.
 ## Limitations
 
 This is a correct-by-validation heuristic framework, not an exact solver for every U-SCOPE variant. Interval search uses approximation and sampled departure times for large graphs. Merge-breakpoint compression is implemented for piecewise-linear functions but should be tuned per dataset. Large NY-scale runs can consume significant memory if `maxAnchors`, recursion depth, or output frontier sizes are set too high. Waiting is not modeled by default.
+
+FUSION is currently implemented as a separate fixed-departure layer. Legacy SCOPE, PC-Max, iSCOPE, BiSCOPE, PACE, interval, and profile-query engines are preserved and still selectable through their existing engine names.

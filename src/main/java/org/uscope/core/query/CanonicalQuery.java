@@ -16,16 +16,24 @@ public record CanonicalQuery(
         double departureEnd,
         MetricId primaryResource,
         List<CanonicalConstraint> constraints,
+        List<ResourceSpec> resources,
         List<ObjectiveSpec> objectives,
         PreferenceModel preference,
         OutputMode outputMode,
-        SearchParameters searchParameters
+        QueryPolicy policy,
+        SearchParameters searchParameters,
+        boolean intervalFieldsPresent,
+        boolean ignoreIntervalFieldsForFusion
 ) {
     public CanonicalQuery {
         constraints = List.copyOf(constraints == null ? List.of() : constraints);
+        resources = List.copyOf(resources == null ? List.of() : resources);
         objectives = List.copyOf(objectives == null ? List.of() : objectives);
         if (primaryResource == null) {
             primaryResource = MetricId.TRAVEL_TIME;
+        }
+        if (policy == null) {
+            policy = QueryPolicy.defaults();
         }
     }
 
@@ -43,6 +51,7 @@ public record CanonicalQuery(
 
     public Set<MetricId> resourceMetrics() {
         var set = constraints.stream().map(CanonicalConstraint::metric).collect(Collectors.toCollection(java.util.LinkedHashSet::new));
+        set.addAll(resources.stream().map(ResourceSpec::metric).collect(Collectors.toCollection(java.util.LinkedHashSet::new)));
         set.add(MetricId.TRAVEL_TIME);
         return set;
     }
@@ -53,7 +62,8 @@ public record CanonicalQuery(
 
     public CanonicalQuery withPointDeparture(double departureTime) {
         return new CanonicalQuery(queryId, source, target, departureTime, departureTime, primaryResource,
-                constraints, objectives, preference, outputMode, searchParameters);
+                constraints, resources, objectives, preference, outputMode, policy, searchParameters,
+                intervalFieldsPresent, ignoreIntervalFieldsForFusion);
     }
 
     public CanonicalQuery withSourceTarget(long newSource, long newTarget, double newDeparture, double primaryBudget) {
@@ -61,7 +71,8 @@ public record CanonicalQuery(
                 .map(c -> c.metric().equals(primaryResource) ? new CanonicalConstraint(c.metric(), primaryBudget, c.sourceSpec()) : c)
                 .toList();
         return new CanonicalQuery(queryId, newSource, newTarget, newDeparture, newDeparture, primaryResource,
-                newConstraints, objectives, preference, outputMode, searchParameters);
+                newConstraints, resources, objectives, preference, outputMode, policy, searchParameters,
+                intervalFieldsPresent, ignoreIntervalFieldsForFusion);
     }
 
     public Map<String, Object> asMap() {
@@ -73,10 +84,14 @@ public record CanonicalQuery(
         map.put("departureEnd", departureEnd);
         map.put("primaryResource", primaryResource.value());
         map.put("constraints", constraints.stream().map(CanonicalConstraint::asMap).toList());
+        map.put("resources", resources.stream().map(ResourceSpec::asMap).toList());
         map.put("objectives", objectives.stream().map(ObjectiveSpec::asMap).toList());
         map.put("preference", preference.type().name());
         map.put("outputMode", outputMode.type().name());
+        map.put("policy", policy.asMap());
         map.put("searchParameters", searchParameters.asMap());
+        map.put("intervalFieldsPresent", intervalFieldsPresent);
+        map.put("ignoreIntervalFieldsForFusion", ignoreIntervalFieldsForFusion);
         return map;
     }
 }

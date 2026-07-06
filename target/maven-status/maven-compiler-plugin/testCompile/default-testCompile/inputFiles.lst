@@ -1,0 +1,9 @@
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/SmokeTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/core/function/FunctionTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/core/graph/CsvGraphLoaderTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/core/metric/MetricModelTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/engine/SolverRegressionTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/engine/fusion/CompiledPolicyTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/engine/fusion/FusionRoutingTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/engine/fusion/FusionSearchEngineTest.java
+/home/gunturi/Uni-Scope/src/test/java/org/uscope/oracle/StaticShortestPathTest.java
